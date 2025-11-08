@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{%load static %}
+
+{% block content %}
+<h5>{% if shift %}Edit Shift{% else %}Create Shift{% endif %}</h5>
+<form method="post">
+    {% csrf_token %}{{ form.as_p }}<button class="btn btn-success">Save</button></form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<h5>Leaves</h5>
+<table class="table table-striped">
+<thead><tr><th>User</th><th>From</th><th>To</th><th>Status</th><th>Applied On</th><th>Action</th></tr></thead>
+<tbody>
+{% for l in leaves %}
+<tr>
+  <td>{{ l.user.get_full_name|default:l.user.username }}</td>
+  <td>{{ l.start_date }}</td>
+  <td>{{ l.end_date }}</td>
+  <td>{{ l.status }}</td>
+  <td>{{ l.applied_on }}</td>
+  <td>
+    {% if user.role == 'Manager' and l.status == 'Pending' and not l.applied_by_manager %}
+      <a class="btn btn-sm btn-primary" href="{% url 'leave_approve' l.id %}">Approve/Reject</a>
+    {% elif user.role == 'Admin' and l.status == 'Pending' and l.applied_by_manager %}
+      <a class="btn btn-sm btn-primary" href="{% url 'leave_approve' l.id %}">Approve/Reject</a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="6">No leaves</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

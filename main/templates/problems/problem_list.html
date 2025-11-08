@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h5>Problems</h5>
+  <a class="btn btn-primary" href="{% url 'problem_report' %}">Report Problem</a>
+</div>
+<table class="table"><thead><tr><th>Reported By</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for p in problems %}
+<tr>
+  <td>{{ p.reported_by.get_full_name|default:p.reported_by.username }}</td>
+  <td>{{ p.description|truncatechars:80 }}</td>
+  <td>{{ p.status }}</td>
+  <td>
+    {% if user.role in 'Admin Manager' %}
+      <a class="btn btn-sm btn-primary" href="{% url 'problem_update' p.id %}">Update</a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No problems</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

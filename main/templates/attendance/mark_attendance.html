@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<h5>Mark Attendance</h5>
+<form method="post">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="mb-3">{{ form.shift.label_tag }}{{ form.shift }}</div>
+  <div class="mb-3">{{ form.status.label_tag }}{{ form.status }}</div>
+  <button class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

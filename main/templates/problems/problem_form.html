@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+{% if problem %}
+  <h5>Update Problem</h5>
+  <p>{{ problem.description }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button name="action" value="inprogress" class="btn btn-warning">Mark In Progress</button>
+    <button name="action" value="resolve" class="btn btn-success">Resolve</button>
+  </form>
+{% else %}
+  <h5>Report Problem</h5>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Report</button></form>
+{% endif %}
+{% endblock %}

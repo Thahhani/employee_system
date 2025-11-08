@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+{% if leave %}
+  <h5>Review Leave</h5>
+  <p><strong>User:</strong> {{ leave.user.get_full_name|default:leave.user.username }}</p>
+  <p><strong>From:</strong> {{ leave.start_date }} <strong>To:</strong> {{ leave.end_date }}</p>
+  <p><strong>Reason:</strong> {{ leave.reason }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button name="action" value="approve" class="btn btn-success">Approve</button>
+    <button name="action" value="reject" class="btn btn-danger">Reject</button>
+  </form>
+{% else %}
+  <h5>Apply Leave</h5>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Apply</button>
+  </form>
+{% endif %}
+{% endblock %}

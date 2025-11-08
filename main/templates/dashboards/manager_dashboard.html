@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h3>Manager Dashboard</h3>
+<p>Department: {% if dept %}{{ dept.name }}{% else %}N/A{% endif %}</p>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Employees</h6>
+      <strong>{{ employees|length }}</strong>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Today's Attendance</h6>
+      <strong>{{ attendance_map|length }}</strong>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Pending Leaves</h6>
+      <strong>{{ pending_leaves|length }}</strong>
+    </div>
+  </div>
+</div>
+
+<h5>Employees</h5>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Username</th>
+      <th>Today's Attendance</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in employees %}
+      <tr>
+        <td>{{ e.get_full_name|default:e.username }}</td>
+        <td>{{ e.username }}</td>
+        <td>
+          {% if e.id in attendance_map %}
+            {{ attendance_map.e.id.status }}
+          {% else %}
+            Not marked
+          {% endif %}
+        </td>
+        <td>
+          {% if e.id not in attendance_map %}
+            <form method="post" action="{% url 'mark_attendance_for_user' e.id %}">
+             {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-success">Mark Present</button>
+            </form>
+          {% else %}
+            <span class="text-success">Marked</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">No employees</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5>Pending Leaves</h5>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Reason</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for leave in pending_leaves %}
+      <tr>
+        <td>{{ leave.user.get_full_name|default:leave.user.username }}</td>
+        <td>{{ leave.start_date }}</td>
+        <td>{{ leave.end_date }}</td>
+        <td>{{ leave.reason }}</td>
+        <td>{{ leave.status }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No pending leaves</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

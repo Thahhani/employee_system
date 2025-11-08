@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card p-3"><h6>Departments</h6><strong>{{ total_dept }}</strong></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Employees</h6><strong>{{ total_emp }}</strong></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Managers</h6><strong>{{ total_mgr }}</strong></div></div>
+  <div class="col-md-3"><div class="card p-3"><h6>Pending Leaves</h6><strong>{{ pending_leaves }}</strong></div></div>
+</div>
+<div class="card"><div class="card-body"><h6>Open Problems</h6><p>{{ open_problems }}</p></div></div>
+{% endblock %}

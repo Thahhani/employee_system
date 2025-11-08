@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<h5>Salary</h5>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-success">Save</button></form>
+{% endblock %}

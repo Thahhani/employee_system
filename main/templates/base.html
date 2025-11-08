@@ -1,0 +1,77 @@
+{%load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Employee System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}">
+    <style>
+      body { padding-top: 70px; }
+      .sidebar { min-height: calc(100vh - 70px); }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Employee System</a>
+        <div class="d-flex">
+          {% if user.is_authenticated %}
+            <span class="navbar-text text-white me-3">
+              {{ user.get_full_name|default:user.username }} ({{ user.role }})
+            </span>
+            <a href="{% url 'logout' %}" class="btn btn-light btn-sm">Logout</a>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn btn-light btn-sm">Login</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        {% if user.is_authenticated %}
+        <div class="col-md-2 bg-light sidebar p-3">
+          <div class="list-group">
+            <a class="list-group-item list-group-item-action"
+               href="{% if user.role == 'Admin' %}{% url 'admin_dashboard' %}{% elif user.role == 'Manager' %}{% url 'manager_dashboard' %}{% else %}{% url 'employee_dashboard' %}{% endif %}">
+              Home
+            </a>
+
+            <a class="list-group-item list-group-item-action" href="{% url 'attendance_list' %}">Attendance</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'leave_list' %}">Leaves</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'salary_list' %}">Salary</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'shift_list' %}">Shifts</a>
+            <a class="list-group-item list-group-item-action" href="{% url 'problem_list' %}">Problems</a>
+
+            {% if user.role == 'Admin' %}
+              <a class="list-group-item list-group-item-action" href="{% url 'register' %}">Add User</a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-md-10 p-4">
+        {% else %}
+        <div class="col-md-12 p-4">
+        {% endif %}
+
+          {% if messages %}
+            {% for m in messages %}
+              <div class="alert alert-{{ m.tags }} alert-dismissible fade show" role="alert">
+                {{ m }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          {% block content %}{% endblock %}
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
